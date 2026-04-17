@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinícius Silva · Dev</title>
+  <link rel="shortcut icon" href="https://estudosdovini.wordpress.com/wp-content/uploads/2025/01/cropped-img_6748.jpg?w=64" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0a0a0c;
+      --surface: #111114;
+      --border: #222228;
+      --border-light: #2e2e38;
+      --text: #e8e8f0;
+      --muted: #7a7a90;
+      --accent: #c8f060;
+      --accent-dim: #1a2a04;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Syne', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,12,0.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--accent); letter-spacing: 0.05em; }
+    .nav-right { display: flex; align-items: center; gap: 2rem; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .lang-toggle {
+      font-family: 'Space Mono', monospace; font-size: 11px;
+      border: 1px solid var(--border-light); border-radius: 100px;
+      padding: 5px 12px; color: var(--muted); cursor: pointer;
+      background: transparent; letter-spacing: 0.08em;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* HERO */
+    .hero { position: relative; overflow: hidden; min-height: 520px; display: flex; align-items: flex-end; }
+    .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: brightness(0.32) contrast(1.1); }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, var(--bg) 0%, transparent 60%); }
+    .hero-content { position: relative; z-index: 2; padding: 4rem 2rem 3.5rem; max-width: 1100px; margin: 0 auto; width: 100%; }
+    .hero-tag { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 10px; }
+    .hero-tag::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--accent); }
+    .hero-name { font-size: clamp(3rem, 8vw, 6.5rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.04em; margin-bottom: 1.5rem; }
+    .hero-name .dim { color: var(--muted); }
+    .hero-desc { font-size: 1.1rem; color: var(--muted); max-width: 480px; margin-bottom: 2rem; }
+    .hero-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: #0a0a0c; font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 13px 24px; border-radius: 100px; transition: opacity 0.2s, transform 0.2s; }
+    .hero-cta:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    /* AVAILABLE BADGE */
+    .available-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,200,80,0.08); border: 1px solid rgba(0,200,80,0.3);
+      border-radius: 100px; padding: 6px 14px; margin-bottom: 1.2rem;
+      font-family: 'Space Mono', monospace; font-size: 11px; color: #5dde8a;
+    }
+    .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: #5dde8a; animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.7)} }
+
+    /* SKILLS STRIP */
+    .skills-strip { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1rem 2rem; display: flex; gap: 0.5rem; flex-wrap: wrap; max-width: 1100px; margin: 0 auto; }
+    .pill { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); border: 1px solid var(--border-light); padding: 5px 12px; border-radius: 100px; letter-spacing: 0.05em; transition: border-color 0.2s, color 0.2s; }
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* COUNTERS */
+    .counters { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+    .counter-cell { background: var(--surface); padding: 1.8rem 1.5rem; }
+    .counter-num { font-size: 2.8rem; font-weight: 800; letter-spacing: -0.04em; color: var(--accent); line-height: 1; margin-bottom: 0.4rem; }
+    .counter-label { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; }
+
+    /* SECTION */
+    .section { max-width: 1100px; margin: 0 auto; padding: 4rem 2rem; }
+    .section-label { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.18em; display: flex; align-items: center; gap: 1rem; margin-bottom: 2.5rem; }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* PROJECTS */
+    .project-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+    .project-item { background: var(--surface); display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 1.5rem; padding: 1.4rem 1.75rem; transition: background 0.15s; color: inherit; }
+    .project-item:hover { background: #16161a; }
+    .proj-num { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.1em; }
+    .proj-inner { display: flex; align-items: center; gap: 1rem; }
+    .proj-thumb { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; background: var(--border-light); flex-shrink: 0; }
+    .proj-cat { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+    .proj-name { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+    .proj-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.5; }
+    .proj-arrow { font-size: 1.1rem; color: var(--muted); transition: transform 0.2s, color 0.2s; flex-shrink: 0; }
+    .project-item:hover .proj-arrow { transform: translate(4px, -4px); color: var(--accent); }
+
+    /* REVIEWS */
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+    .review-card { background: var(--surface); padding: 1.6rem 1.75rem; display: flex; flex-direction: column; gap: 0.8rem; }
+    .review-stars { display: flex; gap: 3px; }
+    .star { color: var(--accent); font-size: 14px; }
+    .star.empty { color: var(--border-light); }
+    .review-text { font-size: 0.95rem; color: var(--text); line-height: 1.6; font-style: italic; }
+    .review-text::before { content: '"'; color: var(--accent); }
+    .review-text::after { content: '"'; color: var(--accent); }
+    .review-meta { margin-top: auto; }
+    .review-author { font-weight: 700; font-size: 0.9rem; }
+    .review-project { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.06em; margin-top: 2px; }
+    .review-source { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); opacity: 0.6; margin-top: 4px; }
+
+    /* QUOTE */
+    .quote-block { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 3rem 2rem; max-width: 1100px; margin: 0 auto; }
+    .quote-text { font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; max-width: 680px; margin-bottom: 1.2rem; }
+    .quote-text::before { content: '"'; color: var(--accent); margin-right: 4px; }
+    .quote-text::after { content: '"'; color: var(--accent); margin-left: 4px; }
+    .quote-attr { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+    .contact-cell { background: var(--surface); padding: 2rem; }
+    .contact-cell-label { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.8rem; }
+    .contact-cell-value { font-size: 1.1rem; font-weight: 700; word-break: break-all; }
+    .contact-cell-value a { color: var(--text); transition: color 0.2s; }
+    .contact-cell-value a:hover { color: var(--accent); }
+    .wa-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--accent-dim); border: 1px solid var(--accent); color: var(--accent); font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 11px 22px; border-radius: 100px; margin-top: 1rem; transition: background 0.2s; }
+    .wa-btn:hover { background: #243c06; }
+
+    footer { text-align: center; padding: 2rem; font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); letter-spacing: 0.08em; }
+
+    @media (max-width: 700px) {
+      .counters { grid-template-columns: 1fr 1fr; }
+      .project-item { grid-template-columns: 1fr auto; gap: 1rem; }
+      .proj-num { display: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+      nav .nav-links { display: none; }
+      .reviews-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-logo">vinicius.dev</span>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#projects" data-en="Projects" data-pt="Projetos">Projects</a></li>
+        <li><a href="#reviews" data-en="Reviews" data-pt="Avaliações">Reviews</a></li>
+        <li><a href="#contact" data-en="Contact" data-pt="Contato">Contact</a></li>
+      </ul>
+      <button class="lang-toggle" id="langBtn">PT 🇧🇷</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <img class="hero-img" src="banner2.jpg" alt="Vinícius Silva">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="available-badge">
+        <span class="badge-dot"></span>
+        <span data-en="Available for new projects" data-pt="Disponível para novos projetos">Available for new projects</span>
+      </div>
+      <div class="hero-tag" id="hero-tag" data-en="Fullstack Developer · Alegrete RS · {YEAR}" data-pt="Desenvolvedor Fullstack · Alegrete RS · {YEAR}">Fullstack Developer · Alegrete RS · {YEAR}</div>
+      <h1 class="hero-name">Vinícius<br><span class="dim">Silva</span></h1>
+      <p class="hero-desc" data-en="I turn ideas into functional digital products. Websites, Android apps, APIs and automations — bilingual PT/EN." data-pt="Transformo ideias em produtos digitais funcionais. Sites, apps Android, APIs e automações — bilíngue PT/EN.">I turn ideas into functional digital products. Websites, Android apps, APIs and automations — bilingual PT/EN.</p>
+      <a href="#projects" class="hero-cta" data-en="See projects →" data-pt="Ver projetos →">See projects →</a>
+    </div>
+  </section>
+
+  <div class="skills-strip">
+    <span class="pill">Python</span>
+    <span class="pill">HTML / CSS</span>
+    <span class="pill">JavaScript</span>
+    <span class="pill">C</span>
+    <span class="pill">Java · Android</span>
+    <span class="pill">REST APIs</span>
+    <span class="pill">Computer Vision</span>
+    <span class="pill">Web Scraping</span>
+    <span class="pill">WordPress</span>
+    <span class="pill">English · Fluent</span>
+    <span class="pill">UNIPAMPA · CS</span>
+  </div>
+
+  <!-- COUNTERS -->
+  <div class="counters">
+    <div class="counter-cell">
+      <div class="counter-num" id="cnt-clients">0</div>
+      <div class="counter-label" data-en="Happy clients" data-pt="Clientes satisfeitos">Happy clients</div>
+    </div>
+    <div class="counter-cell">
+      <div class="counter-num" id="cnt-projects">0</div>
+      <div class="counter-label" data-en="Projects delivered" data-pt="Projetos entregues">Projects delivered</div>
+    </div>
+    <div class="counter-cell">
+      <div class="counter-num">5.0</div>
+      <div class="counter-label" data-en="Avg. rating" data-pt="Nota média">Avg. rating</div>
+    </div>
+    <div class="counter-cell">
+      <div class="counter-num">EN</div>
+      <div class="counter-label" data-en="Bilingual communication" data-pt="Comunicação bilíngue">Bilingual communication</div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="section" id="projects">
+    <div class="section-label" data-en="Recent work" data-pt="Trabalhos recentes">Recent work</div>
+    <div class="project-list">
+
+      <a class="project-item" href="https://ovinisilv.github.io/lara-tarologa/" target="_blank" rel="noopener">
+        <span class="proj-num">01</span>
+        <div class="proj-inner">
+          <img class="proj-thumb" src="https://estudosdovini.wordpress.com/wp-content/uploads/2025/04/lara.jpg" alt="Lara Taróloga">
+          <div>
+            <div class="proj-cat" data-en="Institutional Website" data-pt="Site Institucional">Institutional Website</div>
+            <div class="proj-name">Lara Taróloga</div>
+            <div class="proj-desc" data-en="Spirituality website with welcoming design, built for a real client with full digital presence." data-pt="Site de espiritualidade com design acolhedor, desenvolvido para cliente real com presença digital completa.">Spirituality website with welcoming design, built for a real client with full digital presence.</div>
+          </div>
+        </div>
+        <span class="proj-arrow">↗</span>
+      </a>
+
+      <a class="project-item" href="https://ovinisilv.github.io/reconhecimento-facial/" target="_blank" rel="noopener">
+        <span class="proj-num">02</span>
+        <div class="proj-inner">
+          <img class="proj-thumb" src="https://estudosdovini.wordpress.com/wp-content/uploads/2025/07/weebcam1.png" alt="Facial Recognition">
+          <div>
+            <div class="proj-cat" data-en="API · Computer Vision" data-pt="API · Visão Computacional">API · Computer Vision</div>
+            <div class="proj-name" data-en="Facial Recognition System" data-pt="Sistema de Reconhecimento Facial">Facial Recognition System</div>
+            <div class="proj-desc" data-en="Real-time facial identification system integrated into the client's environment — fast and precise." data-pt="Sistema de identificação facial em tempo real integrado ao ambiente do cliente — rápido e preciso.">Real-time facial identification system integrated into the client's environment — fast and precise.</div>
+          </div>
+        </div>
+        <span class="proj-arrow">↗</span>
+      </a>
+
+      <a class="project-item" href="https://estudosdovini.wordpress.com/wp-content/uploads/2025/08/entrega-ai-v2-final.zip" download>
+        <span class="proj-num">03</span>
+        <div class="proj-inner">
+          <img class="proj-thumb" src="https://estudosdovini.wordpress.com/wp-content/uploads/2025/08/logo.png" alt="Entrega Aí">
+          <div>
+            <div class="proj-cat">Android · Food Delivery</div>
+            <div class="proj-name">Entrega Aí</div>
+            <div class="proj-desc" data-en="Full delivery app inspired by iFood — customer, rider, restaurant and superadmin panels. Fully functional." data-pt="App completo inspirado no iFood — cliente, motoboy, restaurante e superadmin. Totalmente funcional.">Full delivery app inspired by iFood — customer, rider, restaurant and superadmin panels. Fully functional.</div>
+          </div>
+        </div>
+        <span class="proj-arrow">↓</span>
+      </a>
+
+      <a class="project-item" href="https://estudosdovini.wordpress.com/wp-content/uploads/2025/02/electronichurchbell.zip" download>
+        <span class="proj-num">04</span>
+        <div class="proj-inner">
+          <img class="proj-thumb" src="eletronic-2.png" alt="Electronic Church Bell">
+          <div>
+            <div class="proj-cat" data-en="Android · Utility" data-pt="Android · Utilitário">Android · Utility</div>
+            <div class="proj-name" data-en="Electronic Church Bell" data-pt="Sino Eletrônico para Paróquias">Electronic Church Bell</div>
+            <div class="proj-desc" data-en="Scheduled bell-ringing app — a real solution used in churches and chapels." data-pt="App que toca sinos programados — solução real usada em igrejas e capelas.">Scheduled bell-ringing app — a real solution used in churches and chapels.</div>
+          </div>
+        </div>
+        <span class="proj-arrow">↓</span>
+      </a>
+
+      <a class="project-item" href="https://estudosdovini.wordpress.com/wp-content/uploads/2025/06/snakegame.zip" download>
+        <span class="proj-num">05</span>
+        <div class="proj-inner">
+          <img class="proj-thumb" src="https://estudosdovini.wordpress.com/wp-content/uploads/2025/07/snake-3.png" alt="Snake Money">
+          <div>
+            <div class="proj-cat">Android · Game</div>
+            <div class="proj-name">Snake Money</div>
+            <div class="proj-desc" data-en="Classic snake game with real reward system and in-app monetization." data-pt="Jogo da cobra clássico com sistema de recompensas e monetização real integrada.">Classic snake game with real reward system and in-app monetization.</div>
+          </div>
+        </div>
+        <span class="proj-arrow">↓</span>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- REVIEWS -->
+  <div class="section" id="reviews">
+    <div class="section-label" data-en="Client reviews" data-pt="Avaliações de clientes">Client reviews</div>
+    <div class="reviews-grid">
+
+      <div class="review-card">
+        <div class="review-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="review-text" data-en="Smart, fast and helpful. He solved my problem that everyone said was impossible or not worth trying." data-pt="Inteligente, rápido e prestativo. Resolveu meu problema que todos diziam impossível ou que não valia a pena.">Smart, fast and helpful. He solved my problem that everyone said was impossible or not worth trying.</p>
+        <div class="review-meta">
+          <div class="review-author">Torres</div>
+          <div class="review-project" data-en="TV Box Remote System Recovery" data-pt="Recuperação Remota de Sistema para Tv Box">TV Box Remote System Recovery</div>
+          <div class="review-source">Workana</div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="review-text" data-en="Guy with great experience and meets deadlines." data-pt="Rapaz com boa experiência e cumpre prazos.">Guy with great experience and meets deadlines.</p>
+        <div class="review-meta">
+          <div class="review-author">Werber P Marques</div>
+          <div class="review-project" data-en="Facial Recognition with Webcam" data-pt="Leitor Facial com Webcam">Facial Recognition with Webcam</div>
+          <div class="review-source">Workana</div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="review-text" data-en="Excellent professional, very helpful!" data-pt="Excelente profissional, muito prestativo!">Excellent professional, very helpful!</p>
+        <div class="review-meta">
+          <div class="review-author">Pedro Henrique Nunes</div>
+          <div class="review-project" data-en="Web hosting & bolt.new files" data-pt="Hospedagem de sites e arquivos bolt.new">Web hosting & bolt.new files</div>
+          <div class="review-source">Workana</div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="review-text" data-en="Delivered perfectly. No issues with the Snake Money project." data-pt="Entregou perfeitamente. Sem problemas no projeto Snake Money.">Delivered perfectly. No issues with the Snake Money project.</p>
+        <div class="review-meta">
+          <div class="review-author">Gilvanei de Souza Santana</div>
+          <div class="review-project">Snake Money</div>
+          <div class="review-source">Workana</div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="review-text" data-en="Completed the ChatGPT integration on WordPress flawlessly." data-pt="Concluiu a integração do ChatGPT no WordPress sem falhas.">Completed the ChatGPT integration on WordPress flawlessly.</p>
+        <div class="review-meta">
+          <div class="review-author" data-en="Verified client" data-pt="Cliente verificado">Verified client</div>
+          <div class="review-project" data-en="ChatGPT integration on WordPress" data-pt="Integrar ChatGPT no WordPress">ChatGPT integration on WordPress</div>
+          <div class="review-source">99freelas · 5.0</div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="review-text" data-en="OBS configuration for class recording delivered quickly and correctly." data-pt="Configuração do OBS para gravação de aulas entregue rápido e corretamente.">OBS configuration for class recording delivered quickly and correctly.</p>
+        <div class="review-meta">
+          <div class="review-author" data-en="Verified client" data-pt="Cliente verificado">Verified client</div>
+          <div class="review-project" data-en="OBS configuration for class recording" data-pt="Configuração do OBS para gravação de aulas">OBS configuration for class recording</div>
+          <div class="review-source">99freelas · 5.0</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- QUOTE -->
+  <div class="quote-block">
+    <p class="quote-text" data-en="My passion is delivering beautiful and functional solutions, serving my clients' needs in the best possible way." data-pt="Minha paixão é entregar soluções bonitas e funcionais, satisfazendo da melhor forma o interesse dos meus clientes.">My passion is delivering beautiful and functional solutions, serving my clients' needs in the best possible way.</p>
+    <p class="quote-attr">— Vinícius Silva de Barros</p>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="section" id="contact">
+    <div class="section-label" data-en="Get in touch" data-pt="Contato">Get in touch</div>
+    <div class="contact-grid">
+      <div class="contact-cell">
+        <div class="contact-cell-label">E-mail</div>
+        <div class="contact-cell-value"><a href="mailto:sbarros.vinicius@gmail.com">sbarros.vinicius@gmail.com</a></div>
+      </div>
+      <div class="contact-cell">
+        <div class="contact-cell-label" data-en="Phone" data-pt="Telefone">Phone</div>
+        <div class="contact-cell-value"><a href="tel:+5555999931122">+55 55 9993-1122</a></div>
+      </div>
+      <div class="contact-cell" style="grid-column: 1 / -1;">
+        <div class="contact-cell-label">WhatsApp</div>
+        <a class="wa-btn" href="https://api.whatsapp.com/send/?phone=5555999931122&text=Ol%C3%A1%2C+gostaria+de+conhecer+melhor+seus+servi%C3%A7os+de+Desenvolvimento" target="_blank" rel="noopener" data-en="Let's talk →" data-pt="Vamos conversar →">Let's talk →</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span id="footer-copy"></span>
+  </footer>
+
+  <script>
+    // Dynamic year
+    const YEAR = new Date().getFullYear();
+    document.querySelectorAll('[data-en]').forEach(el => {
+      if (el.dataset.en) el.dataset.en = el.dataset.en.replace('{YEAR}', YEAR);
+      if (el.dataset.pt) el.dataset.pt = el.dataset.pt.replace('{YEAR}', YEAR);
+    });
+    const footerCopy = document.getElementById('footer-copy');
+    footerCopy.dataset.en = `© ${YEAR} Vinícius Silva · All rights reserved`;
+    footerCopy.dataset.pt = `© ${YEAR} Vinícius Silva · Todos os direitos reservados`;
+
+    // Language toggle — auto-detect browser language
+    const btn = document.getElementById('langBtn');
+    const browserLang = navigator.language || navigator.userLanguage || 'en';
+    let lang = browserLang.toLowerCase().startsWith('pt') ? 'pt' : 'en';
+
+    // Apply detected language on load
+    function applyLang() {
+      btn.textContent = lang === 'en' ? 'PT 🇧🇷' : 'EN 🇺🇸';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = lang === 'en' ? el.dataset.en : el.dataset.pt;
+      });
+    }
+    applyLang();
+    btn.addEventListener('click', () => {
+      lang = lang === 'en' ? 'pt' : 'en';
+      applyLang();
+    });
+
+    // Animated counters
+    function animateCount(el, target, duration, decimals = 0) {
+      const start = performance.now();
+      const update = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        const value = ease * target;
+        el.textContent = decimals ? value.toFixed(decimals) : Math.round(value);
+        if (progress < 1) requestAnimationFrame(update);
+      };
+      requestAnimationFrame(update);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCount(document.getElementById('cnt-clients'), 7, 1200);
+          animateCount(document.getElementById('cnt-projects'), 5, 1200);
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+
+    observer.observe(document.querySelector('.counters'));
+  </script>
+
+</body>
+</html>
