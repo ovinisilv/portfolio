@@ -3,216 +3,356 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Vinícius Silva — desenvolvedor</title>
-<meta name="description" content="Vinícius Silva de Barros, desenvolvedor full stack em Alegrete/RS. Sites, aplicativos Android, APIs e automações para clientes reais." />
+<title>Vinícius Silva — Full Stack Developer</title>
+<meta name="description" content="Vinícius Silva de Barros, desenvolvedor full stack em Alegrete/RS. Python, Java, JavaScript, Android e APIs REST. Projetos entregues para clientes reais." />
 <link rel="shortcut icon" href="https://estudosdovini.wordpress.com/wp-content/uploads/2025/01/cropped-img_6748.jpg?w=64" type="image/x-icon">
 <style>
   :root{
-    --paper:#faf8f4;
-    --ink:#1d1b16;
-    --soft:#5c574d;
-    --line:#e3ddd2;
-    --green:#1e5c3f;
-    --green-soft:#e8f0ea;
+    --bg:#ffffff;
+    --ink:#14181f;
+    --soft:#5a6270;
+    --line:#e6e8ec;
+    --panel:#f7f8fa;
+    --blue:#1d4ed8;
+    --blue-dark:#173a8f;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:Georgia,'Times New Roman',serif;
-    font-size:18px;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
-  a{color:var(--green);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-  a:hover{text-decoration-thickness:2px}
-  .sans{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 24px}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  img{display:block;max-width:100%}
 
-  header{padding:28px 0 0}
-  .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-  .top .name{font-size:17px;font-weight:bold;letter-spacing:.01em}
-  .top nav{display:flex;gap:20px;align-items:baseline}
-  .top nav a{color:var(--soft);text-decoration:none;font-size:15px}
-  .top nav a:hover{color:var(--ink);text-decoration:underline}
+  /* header */
+  header{border-bottom:1px solid var(--line)}
+  .top{display:flex;justify-content:space-between;align-items:center;height:64px;gap:16px}
+  .brand{font-weight:700;font-size:17px;color:var(--ink)}
+  .brand span{color:var(--soft);font-weight:400}
+  nav{display:flex;align-items:center;gap:26px}
+  nav a{color:var(--soft);font-size:15px;font-weight:500}
+  nav a:hover{color:var(--ink);text-decoration:none}
   #langBtn{
-    font:inherit;font-size:14px;background:none;border:1px solid var(--line);
-    border-radius:4px;padding:3px 10px;cursor:pointer;color:var(--soft);
+    font:inherit;font-size:14px;font-weight:600;background:#fff;color:var(--soft);
+    border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer;
   }
-  #langBtn:hover{color:var(--ink);border-color:var(--soft)}
+  #langBtn:hover{color:var(--ink);border-color:#c9ced6}
 
-  .intro{padding:64px 0 8px;display:grid;grid-template-columns:1fr 190px;gap:44px;align-items:start}
-  .intro img{width:190px;height:230px;object-fit:cover;object-position:center top;border-radius:6px;transform:rotate(1.5deg);box-shadow:0 2px 14px rgba(29,27,22,.14)}
-  h1{font-size:44px;line-height:1.12;font-weight:normal;letter-spacing:-.01em;margin-bottom:20px}
-  h1 em{font-style:italic;color:var(--green)}
-  .intro p{margin-bottom:16px;max-width:34em}
-  .intro p:last-child{margin-bottom:0}
-  .status{
-    display:inline-block;background:var(--green-soft);color:var(--green);
-    font-size:14.5px;padding:5px 12px;border-radius:4px;margin-bottom:22px;
+  /* hero */
+  .hero{display:grid;grid-template-columns:1fr 280px;gap:56px;align-items:center;padding:72px 0 64px}
+  .role{color:var(--blue);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:46px;line-height:1.12;letter-spacing:-.02em;margin-bottom:18px}
+  .lead{font-size:18.5px;color:var(--soft);max-width:36em;margin-bottom:28px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:12px 22px;border-radius:8px;font-weight:600;font-size:15.5px;
   }
+  .btn.primary{background:var(--blue);color:#fff}
+  .btn.primary:hover{background:var(--blue-dark);text-decoration:none}
+  .btn.ghost{border:1px solid #c9ced6;color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--ink);text-decoration:none}
+  .hero img{width:280px;height:340px;object-fit:cover;object-position:center top;border-radius:12px}
+  .facts{display:flex;gap:40px;flex-wrap:wrap;border-top:1px solid var(--line);padding:22px 0 0;margin-top:8px}
+  .fact b{display:block;font-size:20px;letter-spacing:-.01em}
+  .fact span{color:var(--soft);font-size:14px}
 
-  section{padding:52px 0 0}
-  h2{font-size:15px;font-weight:bold;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
-  .rule{border:none;border-top:1px solid var(--line);margin:0 0 28px}
+  section{padding:56px 0 8px}
+  .sec-head{margin-bottom:30px}
+  h2{font-size:28px;letter-spacing:-.015em;margin-bottom:6px}
+  .sec-head p{color:var(--soft);max-width:42em}
 
-  .project{padding:22px 0;border-bottom:1px solid var(--line)}
-  .project:first-of-type{padding-top:2px}
-  .project:last-of-type{border-bottom:none}
-  .project h3{font-size:23px;font-weight:normal;margin-bottom:4px}
-  .project h3 a{color:var(--ink);text-decoration:none}
-  .project h3 a:hover{color:var(--green);text-decoration:underline}
-  .project .kind{font-size:14.5px;color:var(--soft);margin-bottom:8px}
-  .project p{max-width:36em}
-  .project .links{margin-top:8px;font-size:15.5px}
-  .project .links a{margin-right:18px}
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .skill{border:1px solid var(--line);border-radius:12px;padding:22px}
+  .skill h3{font-size:16px;margin-bottom:10px}
+  .skill ul{list-style:none;color:var(--soft);font-size:15.5px}
+  .skill li{padding:3px 0}
+  .skill li::before{content:"— ";color:#b7bdc7}
 
-  .reviews{display:grid;grid-template-columns:1fr 1fr;gap:34px 44px}
-  .review p{font-style:italic;margin-bottom:8px}
-  .review .who{font-size:15px;color:var(--soft);font-style:normal}
-  .review .who b{color:var(--ink);font-weight:bold}
-  .stars{color:var(--green);letter-spacing:2px;font-size:14px;margin-bottom:6px}
+  /* projects */
+  .projects{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .project{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+  .project .thumb{height:190px;background:var(--panel);border-bottom:1px solid var(--line)}
+  .project .thumb img{width:100%;height:100%;object-fit:cover;object-position:center top}
+  .project .thumb.contain img{object-fit:contain;padding:18px}
+  .project .body{padding:22px;display:flex;flex-direction:column;flex:1}
+  .project .kind{color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+  .project h3{font-size:20px;letter-spacing:-.01em;margin-bottom:8px}
+  .project p{color:var(--soft);font-size:15.5px;flex:1}
+  .project .links{margin-top:16px;display:flex;gap:20px;font-size:15px;font-weight:600}
+  .project.wide{grid-column:1 / -1}
 
-  .note{max-width:36em}
-  .note p{margin-bottom:16px}
+  /* reviews */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .review{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column}
+  .stars{color:#e8a13a;letter-spacing:2px;font-size:15px;margin-bottom:10px}
+  .review p{font-size:15.5px;flex:1}
+  .review .who{margin-top:16px;font-size:14px;color:var(--soft)}
+  .review .who b{color:var(--ink);display:block;font-size:15px}
 
-  .contact{padding-bottom:8px}
-  .contact p{margin-bottom:10px;max-width:36em}
-  .contact .big{font-size:24px;margin:20px 0 6px}
-  .contact .big a{color:var(--ink)}
-  .contact .big a:hover{color:var(--green)}
+  /* about + contact */
+  .cols{display:grid;grid-template-columns:1.2fr .8fr;gap:56px}
+  .cols p{color:var(--soft);margin-bottom:14px;max-width:38em}
+  .cols p b{color:var(--ink)}
+  .info{border:1px solid var(--line);border-radius:12px;padding:22px;height:fit-content}
+  .info div{padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+  .info div:last-child{border-bottom:none;padding-bottom:0}
+  .info div:first-child{padding-top:0}
+  .info span{display:block;color:var(--soft);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
 
-  footer{margin-top:64px;border-top:1px solid var(--line);padding:24px 0 44px;font-size:14.5px;color:var(--soft);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  footer a{color:var(--soft)}
+  .cta{background:var(--ink);color:#fff;border-radius:16px;padding:44px;margin:64px 0 0;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+  .cta h2{color:#fff;margin-bottom:8px}
+  .cta p{color:#b9c0cb;max-width:34em}
+  .cta .btn.primary{background:#fff;color:var(--ink)}
+  .cta .btn.primary:hover{background:#e6e8ec}
+  .cta .btn.ghost{border-color:#454c58;color:#fff}
+  .cta .btn.ghost:hover{border-color:#fff}
 
-  @media (max-width:640px){
-    body{font-size:17px}
-    .intro{grid-template-columns:1fr;padding-top:44px;gap:28px}
-    .intro img{width:150px;height:180px}
-    h1{font-size:34px}
-    .reviews{grid-template-columns:1fr}
-    .top nav a{display:none}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding:24px 0 40px;color:var(--soft);font-size:14.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--soft);margin-left:20px}
+  footer a:first-child{margin-left:0}
+
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr;padding:48px 0 44px;gap:36px}
+    .hero img{width:220px;height:270px}
+    h1{font-size:36px}
+    .skills,.reviews{grid-template-columns:1fr}
+    .projects{grid-template-columns:1fr}
+    .cols{grid-template-columns:1fr;gap:32px}
+    nav a{display:none}
+    .cta{padding:32px 24px}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header>
-    <div class="top sans">
-      <span class="name">Vinícius Silva</span>
-      <nav>
-        <a href="#projetos" data-en="Work" data-pt="Projetos">Work</a>
-        <a href="#avaliacoes" data-en="Reviews" data-pt="Avaliações">Reviews</a>
-        <a href="#contato" data-en="Contact" data-pt="Contato">Contact</a>
-        <button id="langBtn" type="button">Português</button>
-      </nav>
-    </div>
-  </header>
+<header>
+  <div class="wrap top">
+    <span class="brand">Vinícius Silva <span>· Full Stack Developer</span></span>
+    <nav>
+      <a href="#projetos" data-en="Projects" data-pt="Projetos">Projects</a>
+      <a href="#avaliacoes" data-en="Reviews" data-pt="Avaliações">Reviews</a>
+      <a href="#sobre" data-en="About" data-pt="Sobre">About</a>
+      <a href="#contato" data-en="Contact" data-pt="Contato">Contact</a>
+      <button id="langBtn" type="button">Português</button>
+    </nav>
+  </div>
+</header>
 
-  <div class="intro">
+<main class="wrap">
+
+  <div class="hero">
     <div>
-      <span class="status sans" data-en="Open to remote work: junior developer roles and internships" data-pt="Buscando trabalho remoto: vaga de desenvolvedor júnior ou estágio">Open to remote work: junior developer roles and internships</span>
-      <h1 data-en="Hi, I'm Vinícius. I build software that <em>people actually use</em>." data-pt="Oi, eu sou o Vinícius. Eu construo software que <em>as pessoas usam de verdade</em>.">Hi, I'm Vinícius. I build software that <em>people actually use</em>.</h1>
-      <p data-en="I'm a full stack developer in Alegrete, in the south of Brazil, and I work remotely. Most of what I've shipped came from real requests: a facial recognition system running at a client's site, an app that rings church bells on schedule, websites for small businesses, a complete food-delivery platform." data-pt="Sou desenvolvedor full stack em Alegrete/RS e trabalho remotamente. A maior parte do que já entreguei nasceu de pedidos reais: um sistema de reconhecimento facial rodando no ambiente de um cliente, um aplicativo que toca sinos de igreja nos horários programados, sites para pequenos negócios, uma plataforma completa de delivery.">I'm a full stack developer in Alegrete, in the south of Brazil, and I work remotely. Most of what I've shipped came from real requests: a facial recognition system running at a client's site, an app that rings church bells on schedule, websites for small businesses, a complete food-delivery platform.</p>
-      <p data-en="Day to day I work with Python, Java, JavaScript and Android, building REST APIs, automations and the occasional computer-vision project. I also spend a lot of time on Linux, networks and information security. My English is fluent (Cambridge PET), so working with a team abroad is fine." data-pt="No dia a dia trabalho com Python, Java, JavaScript e Android, construindo APIs REST, automações e, de vez em quando, projetos de visão computacional. Também passo bastante tempo com Linux, redes e segurança da informação. Meu inglês é fluente (certificação PET Cambridge), então trabalhar com equipe de fora não é problema.">Day to day I work with Python, Java, JavaScript and Android, building REST APIs, automations and the occasional computer-vision project. I also spend a lot of time on Linux, networks and information security. My English is fluent (Cambridge PET), so working with a team abroad is fine.</p>
-      <p data-en="Alongside the work, I'm finishing a computer science degree at UNIPAMPA. Clients on Workana and 99Freelas have rated my deliveries five stars so far; some of their words are below." data-pt="Em paralelo ao trabalho, estou cursando Ciência da Computação na UNIPAMPA. Até aqui, os clientes do Workana e do 99Freelas avaliaram minhas entregas com cinco estrelas; algumas palavras deles estão logo abaixo.">Alongside the work, I'm finishing a computer science degree at UNIPAMPA. Clients on Workana and 99Freelas have rated my deliveries five stars so far; some of their words are below.</p>
+      <p class="role" data-en="Full stack developer · Alegrete/RS · Remote" data-pt="Desenvolvedor full stack · Alegrete/RS · Remoto">Full stack developer · Alegrete/RS · Remote</p>
+      <h1 data-en="I build web, mobile and automation software for real clients." data-pt="Construo software web, mobile e automações para clientes reais.">I build web, mobile and automation software for real clients.</h1>
+      <p class="lead" data-en="Python, Java, JavaScript and Android. Systems in production, apps in daily use and websites delivered, with five-star ratings from the clients who hired me." data-pt="Python, Java, JavaScript e Android. Sistemas em produção, aplicativos em uso diário e sites entregues, com avaliações cinco estrelas dos clientes que me contrataram.">Python, Java, JavaScript and Android. Systems in production, apps in daily use and websites delivered, with five-star ratings from the clients who hired me.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projetos" data-en="See my work" data-pt="Ver projetos">See my work</a>
+        <a class="btn ghost" href="#contato" data-en="Get in touch" data-pt="Falar comigo">Get in touch</a>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>6+</b><span data-en="client reviews, all 5 stars" data-pt="avaliações de clientes, todas 5 estrelas">client reviews, all 5 stars</span></div>
+        <div class="fact"><b data-en="Remote" data-pt="Remoto">Remote</b><span data-en="based in Alegrete/RS, Brazil" data-pt="base em Alegrete/RS">based in Alegrete/RS, Brazil</span></div>
+        <div class="fact"><b>EN / PT</b><span data-en="fluent English (Cambridge PET)" data-pt="inglês fluente (PET Cambridge)">fluent English (Cambridge PET)</span></div>
+      </div>
     </div>
-    <img src="banner2.jpg" alt="Vinícius Silva">
+    <img src="banner2.jpg" alt="Vinícius Silva de Barros">
   </div>
 
+  <section id="stack">
+    <div class="sec-head">
+      <h2 data-en="What I work with" data-pt="Com o que eu trabalho">What I work with</h2>
+    </div>
+    <div class="skills">
+      <div class="skill">
+        <h3 data-en="Web &amp; backend" data-pt="Web e backend">Web &amp; backend</h3>
+        <ul>
+          <li>Python</li>
+          <li>Java</li>
+          <li>JavaScript · HTML/CSS</li>
+          <li data-en="REST APIs" data-pt="APIs REST">REST APIs</li>
+          <li>WordPress</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h3 data-en="Mobile &amp; automation" data-pt="Mobile e automação">Mobile &amp; automation</h3>
+        <ul>
+          <li>Android</li>
+          <li data-en="Computer vision" data-pt="Visão computacional">Computer vision</li>
+          <li>Web scraping</li>
+          <li data-en="Process automation" data-pt="Automação de processos">Process automation</li>
+          <li>C · CUDA/OpenMP</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h3 data-en="Systems &amp; security" data-pt="Sistemas e segurança">Systems &amp; security</h3>
+        <ul>
+          <li>Linux</li>
+          <li data-en="Computer networks" data-pt="Redes de computadores">Computer networks</li>
+          <li data-en="Information security (TryHackMe, Hackers do Bem)" data-pt="Segurança da informação (TryHackMe, Hackers do Bem)">Information security (TryHackMe, Hackers do Bem)</li>
+          <li>Git / GitHub</li>
+          <li data-en="Fluent English" data-pt="Inglês fluente">Fluent English</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="projetos">
-    <h2 class="sans" data-en="Selected work" data-pt="Projetos">Selected work</h2>
-    <hr class="rule">
+    <div class="sec-head">
+      <h2 data-en="Selected projects" data-pt="Projetos em destaque">Selected projects</h2>
+      <p data-en="Work delivered for clients and users, not exercises. Code and live versions are linked in each card." data-pt="Trabalho entregue para clientes e usuários, não exercícios. O código e as versões no ar estão nos links de cada projeto.">Work delivered for clients and users, not exercises. Code and live versions are linked in each card.</p>
+    </div>
+    <div class="projects">
 
-    <article class="project">
-      <h3><a href="https://ovinisilv.github.io/reconhecimento-facial/" target="_blank" rel="noopener" data-en="Facial recognition system" data-pt="Sistema de reconhecimento facial">Facial recognition system</a></h3>
-      <p class="kind sans" data-en="Python · computer vision · API" data-pt="Python · visão computacional · API">Python · computer vision · API</p>
-      <p data-en="Identifies people in real time from a webcam feed. It started as a freelance request and ended up integrated into the client's own environment, which is where it runs today." data-pt="Identifica pessoas em tempo real a partir de uma webcam. Começou como um pedido de freelancer e acabou integrado ao ambiente do próprio cliente, onde roda até hoje.">Identifies people in real time from a webcam feed. It started as a freelance request and ended up integrated into the client's own environment, which is where it runs today.</p>
-      <p class="links"><a href="https://ovinisilv.github.io/reconhecimento-facial/" target="_blank" rel="noopener" data-en="See it running" data-pt="Ver funcionando">See it running</a><a href="https://github.com/ovinisilv/reconhecimento-facial" target="_blank" rel="noopener" data-en="Code on GitHub" data-pt="Código no GitHub">Code on GitHub</a></p>
-    </article>
+      <article class="project">
+        <div class="thumb"><img src="https://estudosdovini.wordpress.com/wp-content/uploads/2025/07/weebcam1.png" alt="Facial recognition system"></div>
+        <div class="body">
+          <p class="kind" data-en="Computer vision · API" data-pt="Visão computacional · API">Computer vision · API</p>
+          <h3 data-en="Facial recognition system" data-pt="Sistema de reconhecimento facial">Facial recognition system</h3>
+          <p data-en="Real-time identification from a webcam feed, integrated into the client's own environment, where it runs today." data-pt="Identificação em tempo real a partir de uma webcam, integrada ao ambiente do próprio cliente, onde roda até hoje.">Real-time identification from a webcam feed, integrated into the client's own environment, where it runs today.</p>
+          <div class="links">
+            <a href="https://ovinisilv.github.io/reconhecimento-facial/" target="_blank" rel="noopener" data-en="Live demo" data-pt="Ver funcionando">Live demo</a>
+            <a href="https://github.com/ovinisilv/reconhecimento-facial" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
 
-    <article class="project">
-      <h3>Entrega Aí</h3>
-      <p class="kind sans" data-en="Android · JavaScript backend · REST API" data-pt="Android · backend em JavaScript · API REST">Android · JavaScript backend · REST API</p>
-      <p data-en="A food-delivery platform built end to end: the customer app, the rider's side, the restaurant panel and an admin area, all talking to the same backend. The biggest project I've put together so far, and the one that taught me the most about keeping many moving parts in sync." data-pt="Uma plataforma de delivery construída de ponta a ponta: o aplicativo do cliente, a parte do entregador, o painel do restaurante e uma área administrativa, tudo conversando com o mesmo backend. É o maior projeto que já montei, e o que mais me ensinou sobre manter muitas peças funcionando juntas.">A food-delivery platform built end to end: the customer app, the rider's side, the restaurant panel and an admin area, all talking to the same backend. The biggest project I've put together so far, and the one that taught me the most about keeping many moving parts in sync.</p>
-      <p class="links"><a href="https://github.com/ovinisilv/entrega-ai_web" target="_blank" rel="noopener" data-en="Web panel" data-pt="Painel web">Web panel</a><a href="https://github.com/ovinisilv/entrega_ai_backend" target="_blank" rel="noopener">Backend</a></p>
-    </article>
+      <article class="project">
+        <div class="thumb contain"><img src="https://estudosdovini.wordpress.com/wp-content/uploads/2025/08/logo.png" alt="Entrega Aí"></div>
+        <div class="body">
+          <p class="kind" data-en="Android · Backend · REST API" data-pt="Android · Backend · API REST">Android · Backend · REST API</p>
+          <h3>Entrega Aí</h3>
+          <p data-en="A complete food-delivery platform: customer app, rider flow, restaurant panel and admin area, all on the same backend." data-pt="Plataforma completa de delivery: aplicativo do cliente, fluxo do entregador, painel do restaurante e área administrativa, tudo no mesmo backend.">A complete food-delivery platform: customer app, rider flow, restaurant panel and admin area, all on the same backend.</p>
+          <div class="links">
+            <a href="https://github.com/ovinisilv/entrega-ai_web" target="_blank" rel="noopener" data-en="Web panel" data-pt="Painel web">Web panel</a>
+            <a href="https://github.com/ovinisilv/entrega_ai_backend" target="_blank" rel="noopener">Backend</a>
+          </div>
+        </div>
+      </article>
 
-    <article class="project">
-      <h3><a href="https://github.com/ovinisilv/electronichurchbell" target="_blank" rel="noopener">Electronic Church Bell</a></h3>
-      <p class="kind sans">Android</p>
-      <p data-en="A small app that rings church bells at scheduled times, so nobody has to climb the tower or remember the hour. Churches and chapels use it in their routine, which still makes me a bit proud." data-pt="Um aplicativo simples que toca os sinos da igreja nos horários programados, para ninguém precisar subir na torre nem lembrar da hora. Igrejas e capelas usam na rotina, o que ainda me deixa um pouco orgulhoso.">A small app that rings church bells at scheduled times, so nobody has to climb the tower or remember the hour. Churches and chapels use it in their routine, which still makes me a bit proud.</p>
-      <p class="links"><a href="https://github.com/ovinisilv/electronichurchbell" target="_blank" rel="noopener" data-en="Code on GitHub" data-pt="Código no GitHub">Code on GitHub</a></p>
-    </article>
+      <article class="project">
+        <div class="thumb contain"><img src="eletronic-2.png" alt="Electronic Church Bell"></div>
+        <div class="body">
+          <p class="kind">Android</p>
+          <h3>Electronic Church Bell</h3>
+          <p data-en="Scheduled bell-ringing app in daily use by churches and chapels, replacing the manual routine." data-pt="Aplicativo de sinos programados em uso diário por igrejas e capelas, substituindo a rotina manual.">Scheduled bell-ringing app in daily use by churches and chapels, replacing the manual routine.</p>
+          <div class="links">
+            <a href="https://github.com/ovinisilv/electronichurchbell" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
 
-    <article class="project">
-      <h3><a href="https://ovinisilv.github.io/lara-tarologa/" target="_blank" rel="noopener">Lara Taróloga</a></h3>
-      <p class="kind sans" data-en="Website for a client" data-pt="Site para cliente">Website for a client</p>
-      <p data-en="An institutional website for a tarot reader who needed a proper home on the internet: who she is, what she offers and how to book a reading. Delivered as a finished site, ready for her to share." data-pt="Site institucional para uma taróloga que precisava de uma casa de verdade na internet: quem ela é, o que oferece e como agendar uma leitura. Entregue pronto, só para ela compartilhar.">An institutional website for a tarot reader who needed a proper home on the internet: who she is, what she offers and how to book a reading. Delivered as a finished site, ready for her to share.</p>
-      <p class="links"><a href="https://ovinisilv.github.io/lara-tarologa/" target="_blank" rel="noopener" data-en="Visit the site" data-pt="Visitar o site">Visit the site</a></p>
-    </article>
+      <article class="project">
+        <div class="thumb"><img src="https://estudosdovini.wordpress.com/wp-content/uploads/2025/04/lara.jpg" alt="Lara Taróloga"></div>
+        <div class="body">
+          <p class="kind" data-en="Client website" data-pt="Site para cliente">Client website</p>
+          <h3>Lara Taróloga</h3>
+          <p data-en="Institutional website delivered for a real client: services, presentation and booking contact in one place." data-pt="Site institucional entregue para uma cliente real: serviços, apresentação e contato para agendamento em um só lugar.">Institutional website delivered for a real client: services, presentation and booking contact in one place.</p>
+          <div class="links">
+            <a href="https://ovinisilv.github.io/lara-tarologa/" target="_blank" rel="noopener" data-en="Visit site" data-pt="Visitar site">Visit site</a>
+          </div>
+        </div>
+      </article>
 
-    <article class="project">
-      <h3>Snake Money</h3>
-      <p class="kind sans" data-en="Android game" data-pt="Jogo Android">Android game</p>
-      <p data-en="The classic snake game with a rewards system and in-app monetization wired in. A fun one, and a good excuse to learn how payments and ads actually behave inside an app." data-pt="O clássico jogo da cobra, com sistema de recompensas e monetização dentro do aplicativo. Um projeto divertido, e uma boa desculpa para aprender como pagamentos e anúncios se comportam de verdade dentro de um app.">The classic snake game with a rewards system and in-app monetization wired in. A fun one, and a good excuse to learn how payments and ads actually behave inside an app.</p>
-      <p class="links"><a href="https://github.com/ovinisilv/SnakeMoney2" target="_blank" rel="noopener" data-en="Code on GitHub" data-pt="Código no GitHub">Code on GitHub</a></p>
-    </article>
+      <article class="project wide">
+        <div class="body">
+          <p class="kind" data-en="Android game" data-pt="Jogo Android">Android game</p>
+          <h3>Snake Money</h3>
+          <p data-en="Classic snake game with a rewards system and in-app monetization, delivered to a client through Workana with a five-star review." data-pt="Jogo da cobra clássico com sistema de recompensas e monetização no aplicativo, entregue a um cliente pelo Workana com avaliação cinco estrelas.">Classic snake game with a rewards system and in-app monetization, delivered to a client through Workana with a five-star review.</p>
+          <div class="links">
+            <a href="https://github.com/ovinisilv/SnakeMoney2" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
   </section>
 
   <section id="avaliacoes">
-    <h2 class="sans" data-en="What clients said" data-pt="O que os clientes disseram">What clients said</h2>
-    <hr class="rule">
+    <div class="sec-head">
+      <h2 data-en="Client reviews" data-pt="Avaliações de clientes">Client reviews</h2>
+      <p data-en="From Workana and 99Freelas, where I take on freelance projects." data-pt="Do Workana e do 99Freelas, onde atendo projetos como freelancer.">From Workana and 99Freelas, where I take on freelance projects.</p>
+    </div>
     <div class="reviews">
       <div class="review">
         <div class="stars">★★★★★</div>
         <p data-en="“Smart, fast and helpful. He solved my problem that everyone said was impossible or not worth trying.”" data-pt="“Inteligente, rápido e prestativo. Resolveu meu problema que todos diziam impossível ou que não valia a pena.”">“Smart, fast and helpful. He solved my problem that everyone said was impossible or not worth trying.”</p>
-        <p class="who"><b>Torres</b> · <span data-en="TV box system recovery, via Workana" data-pt="recuperação de sistema de TV Box, via Workana">TV box system recovery, via Workana</span></p>
+        <p class="who"><b>Torres</b><span data-en="TV box system recovery · Workana" data-pt="Recuperação de sistema de TV Box · Workana">TV box system recovery · Workana</span></p>
       </div>
       <div class="review">
         <div class="stars">★★★★★</div>
         <p data-en="“Guy with great experience and meets deadlines.”" data-pt="“Rapaz com boa experiência e cumpre prazos.”">“Guy with great experience and meets deadlines.”</p>
-        <p class="who"><b>Werber P. Marques</b> · <span data-en="facial recognition with webcam, via Workana" data-pt="leitor facial com webcam, via Workana">facial recognition with webcam, via Workana</span></p>
+        <p class="who"><b>Werber P. Marques</b><span data-en="Facial recognition with webcam · Workana" data-pt="Leitor facial com webcam · Workana">Facial recognition with webcam · Workana</span></p>
       </div>
       <div class="review">
         <div class="stars">★★★★★</div>
         <p data-en="“Excellent professional, very helpful!”" data-pt="“Excelente profissional, muito prestativo!”">“Excellent professional, very helpful!”</p>
-        <p class="who"><b>Pedro Henrique Nunes</b> · <span data-en="web hosting, via Workana" data-pt="hospedagem de sites, via Workana">web hosting, via Workana</span></p>
+        <p class="who"><b>Pedro Henrique Nunes</b><span data-en="Web hosting · Workana" data-pt="Hospedagem de sites · Workana">Web hosting · Workana</span></p>
       </div>
       <div class="review">
         <div class="stars">★★★★★</div>
         <p data-en="“Delivered perfectly. No issues with the Snake Money project.”" data-pt="“Entregou perfeitamente. Sem problemas no projeto Snake Money.”">“Delivered perfectly. No issues with the Snake Money project.”</p>
-        <p class="who"><b>Gilvanei de Souza Santana</b> · Snake Money, <span data-en="via Workana" data-pt="via Workana">via Workana</span></p>
+        <p class="who"><b>Gilvanei de Souza Santana</b><span>Snake Money · Workana</span></p>
       </div>
       <div class="review">
         <div class="stars">★★★★★</div>
         <p data-en="“Completed the ChatGPT integration on WordPress flawlessly.”" data-pt="“Concluiu a integração do ChatGPT no WordPress sem falhas.”">“Completed the ChatGPT integration on WordPress flawlessly.”</p>
-        <p class="who"><b data-en="Verified client" data-pt="Cliente verificado">Verified client</b> · <span data-en="WordPress integration, via 99Freelas" data-pt="integração no WordPress, via 99Freelas">WordPress integration, via 99Freelas</span></p>
+        <p class="who"><b data-en="Verified client" data-pt="Cliente verificado">Verified client</b><span data-en="WordPress integration · 99Freelas" data-pt="Integração no WordPress · 99Freelas">WordPress integration · 99Freelas</span></p>
       </div>
       <div class="review">
         <div class="stars">★★★★★</div>
         <p data-en="“OBS configuration for class recording delivered quickly and correctly.”" data-pt="“Configuração do OBS para gravação de aulas entregue rápido e corretamente.”">“OBS configuration for class recording delivered quickly and correctly.”</p>
-        <p class="who"><b data-en="Verified client" data-pt="Cliente verificado">Verified client</b> · <span data-en="OBS setup, via 99Freelas" data-pt="configuração do OBS, via 99Freelas">OBS setup, via 99Freelas</span></p>
+        <p class="who"><b data-en="Verified client" data-pt="Cliente verificado">Verified client</b><span data-en="OBS setup · 99Freelas" data-pt="Configuração do OBS · 99Freelas">OBS setup · 99Freelas</span></p>
       </div>
     </div>
   </section>
 
-  <section id="contato" class="contact">
-    <h2 class="sans" data-en="Contact" data-pt="Contato">Contact</h2>
-    <hr class="rule">
-    <p data-en="If you're hiring for a remote junior role or an internship, or you have a project that needs building, write to me. I usually reply the same day." data-pt="Se você está contratando para uma vaga júnior remota ou um estágio, ou tem um projeto para tirar do papel, me escreve. Costumo responder no mesmo dia.">If you're hiring for a remote junior role or an internship, or you have a project that needs building, write to me. I usually reply the same day.</p>
-    <p class="big"><a href="mailto:sbarros.vinicius@gmail.com">sbarros.vinicius@gmail.com</a></p>
-    <p><a href="https://api.whatsapp.com/send/?phone=5555999931122" target="_blank" rel="noopener">WhatsApp +55 55 99993-1122</a> · <a href="https://github.com/ovinisilv" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/vinicius-silva-de-barros-712919332/" target="_blank" rel="noopener">LinkedIn</a></p>
+  <section id="sobre">
+    <div class="sec-head">
+      <h2 data-en="About" data-pt="Sobre">About</h2>
+    </div>
+    <div class="cols">
+      <div>
+        <p data-en="I'm <b>Vinícius Silva de Barros</b>, a developer based in Alegrete/RS working remotely with clients and teams anywhere. My work so far covers production systems, Android apps in daily use, client websites and automations that replaced manual routines." data-pt="Sou <b>Vinícius Silva de Barros</b>, desenvolvedor em Alegrete/RS, trabalhando remotamente com clientes e equipes de qualquer lugar. Meu trabalho até aqui inclui sistemas em produção, aplicativos Android em uso diário, sites para clientes e automações que substituíram rotinas manuais.">I'm <b>Vinícius Silva de Barros</b>, a developer based in Alegrete/RS working remotely with clients and teams anywhere. My work so far covers production systems, Android apps in daily use, client websites and automations that replaced manual routines.</p>
+        <p data-en="I care about delivering what was agreed, on the date agreed, and explaining the technical side in plain language. Security is a constant in my routine: I study it continuously through TryHackMe and Hackers do Bem, and it shows in how I build." data-pt="Faço questão de entregar o combinado, na data combinada, e de explicar a parte técnica em linguagem simples. Segurança é constante na minha rotina: estudo continuamente pelo TryHackMe e pelo Hackers do Bem, e isso aparece no jeito que construo.">I care about delivering what was agreed, on the date agreed, and explaining the technical side in plain language. Security is a constant in my routine: I study it continuously through TryHackMe and Hackers do Bem, and it shows in how I build.</p>
+        <p data-en="Alongside client work, I'm completing a computer science degree at UNIPAMPA (graduating 2029) and I served as a soldier in the Brazilian Army." data-pt="Em paralelo ao trabalho com clientes, curso Ciência da Computação na UNIPAMPA (formatura em 2029) e servi como soldado do Exército Brasileiro.">Alongside client work, I'm completing a computer science degree at UNIPAMPA (graduating 2029) and I served as a soldier in the Brazilian Army.</p>
+      </div>
+      <div class="info">
+        <div><span data-en="Location" data-pt="Localização">Location</span>Alegrete/RS, Brasil · <span style="display:inline;text-transform:none;letter-spacing:0;font-weight:400;color:inherit;font-size:15.5px" data-en="remote" data-pt="remoto">remote</span></div>
+        <div><span data-en="Looking for" data-pt="Buscando">Looking for</span><span style="display:inline;text-transform:none;letter-spacing:0;font-weight:400;color:inherit;font-size:15.5px" data-en="Remote junior developer role or internship" data-pt="Vaga remota de desenvolvedor júnior ou estágio">Remote junior developer role or internship</span></div>
+        <div><span data-en="Languages" data-pt="Idiomas">Languages</span><span style="display:inline;text-transform:none;letter-spacing:0;font-weight:400;color:inherit;font-size:15.5px" data-en="Portuguese (native) · English (fluent)" data-pt="Português (nativo) · Inglês (fluente)">Portuguese (native) · English (fluent)</span></div>
+        <div><span>E-mail</span><a href="mailto:sbarros.vinicius@gmail.com">sbarros.vinicius@gmail.com</a></div>
+        <div><span>WhatsApp</span><a href="https://api.whatsapp.com/send/?phone=5555999931122" target="_blank" rel="noopener">+55 55 99993-1122</a></div>
+      </div>
+    </div>
   </section>
 
-  <footer class="sans">
-    <span>© <span id="year"></span> Vinícius Silva de Barros · Alegrete/RS</span>
-    <span data-en="Built by hand, no template." data-pt="Feito à mão, sem template.">Built by hand, no template.</span>
+  <div class="cta" id="contato">
+    <div>
+      <h2 data-en="Let's talk about your project or open role" data-pt="Vamos conversar sobre seu projeto ou vaga">Let's talk about your project or open role</h2>
+      <p data-en="I usually reply the same day, in Portuguese or English." data-pt="Costumo responder no mesmo dia, em português ou inglês.">I usually reply the same day, in Portuguese or English.</p>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="https://api.whatsapp.com/send/?phone=5555999931122" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn ghost" href="mailto:sbarros.vinicius@gmail.com">E-mail</a>
+    </div>
+  </div>
+
+  <footer>
+    <span>© <span id="year"></span> Vinícius Silva de Barros</span>
+    <span>
+      <a href="https://github.com/ovinisilv" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/vinicius-silva-de-barros-712919332/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:sbarros.vinicius@gmail.com">E-mail</a>
+    </span>
   </footer>
 
-</div>
+</main>
+
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
   var btn = document.getElementById('langBtn');
