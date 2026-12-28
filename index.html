@@ -165,9 +165,9 @@
         <span class="badge-dot"></span>
         <span data-en="Available for new projects" data-pt="Disponível para novos projetos">Available for new projects</span>
       </div>
-      <div class="hero-tag" id="hero-tag" data-en="Fullstack Developer · Alegrete RS · {YEAR}" data-pt="Desenvolvedor Fullstack · Alegrete RS · {YEAR}">Fullstack Developer · Alegrete RS · {YEAR}</div>
+      <div class="hero-tag" id="hero-tag" data-en="Fullstack Developer · Alegrete RS · {YEAR}" data-pt="Desenvolvedor Fullstack · Alegrete RS · {YEAR}">Fullstack Developer · Alegrete RS · 2026</div>
       <h1 class="hero-name">Vinícius<br><span class="dim">Silva</span></h1>
-      <p class="hero-desc" data-en="I turn ideas into functional digital products. Websites, Android apps, APIs and automations — bilingual PT/EN." data-pt="Transformo ideias em produtos digitais funcionais. Sites, apps Android, APIs e automações — bilíngue PT/EN.">I turn ideas into functional digital products. Websites, Android apps, APIs and automations — bilingual PT/EN.</p>
+      <p class="hero-desc" data-en="I build web, mobile and automation software for real clients — Python, Java, JavaScript, Android, REST APIs." data-pt="Construo software web, mobile e automações para clientes reais — Python, Java, JavaScript, Android, APIs REST.">I build web, mobile and automation software for real clients — Python, Java, JavaScript, Android, REST APIs.</p>p>
       <a href="#projects" class="hero-cta" data-en="See projects →" data-pt="Ver projetos →">See projects →</a>
     </div>
   </section>
@@ -189,16 +189,16 @@
   <!-- COUNTERS -->
   <div class="counters">
     <div class="counter-cell">
-      <div class="counter-num" id="cnt-clients">0</div>
-      <div class="counter-label" data-en="Happy clients" data-pt="Clientes satisfeitos">Happy clients</div>
+      <div class="counter-num" id="cnt-reviews">6+</div>
+      <div class="counter-label" data-en="Client reviews" data-pt="Avaliações de clientes">Client reviews</div>
     </div>
     <div class="counter-cell">
-      <div class="counter-num" id="cnt-projects">0</div>
-      <div class="counter-label" data-en="Projects delivered" data-pt="Projetos entregues">Projects delivered</div>
-    </div>
-    <div class="counter-cell">
-      <div class="counter-num">5.0</div>
+      <div class="counter-num" id="cnt-rating">5.0</div>
       <div class="counter-label" data-en="Avg. rating" data-pt="Nota média">Avg. rating</div>
+    </div>
+    <div class="counter-cell">
+      <div class="counter-num">RS</div>
+      <div class="counter-label" data-en="Remote work" data-pt="Trabalho remoto">Remote work</div>
     </div>
     <div class="counter-cell">
       <div class="counter-num">EN</div>
@@ -418,13 +418,13 @@
     });
 
     // Animated counters
-    function animateCount(el, target, duration, decimals = 0) {
+    function animateCount(el, target, duration, decimals = 0, suffix = '') {
       const start = performance.now();
       const update = (now) => {
         const progress = Math.min((now - start) / duration, 1);
         const ease = 1 - Math.pow(1 - progress, 3);
         const value = ease * target;
-        el.textContent = decimals ? value.toFixed(decimals) : Math.round(value);
+        el.textContent = (decimals ? value.toFixed(decimals) : Math.round(value)) + (progress === 1 ? suffix : '');
         if (progress < 1) requestAnimationFrame(update);
       };
       requestAnimationFrame(update);
@@ -433,8 +433,8 @@
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          animateCount(document.getElementById('cnt-clients'), 7, 1200);
-          animateCount(document.getElementById('cnt-projects'), 5, 1200);
+          animateCount(document.getElementById('cnt-reviews'), 6, 1200, 0, '+');
+          animateCount(document.getElementById('cnt-rating'), 5, 1200, 1);
           observer.disconnect();
         }
       });
